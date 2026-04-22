@@ -16,6 +16,7 @@ namespace Project06.Services
         Task<FriendModel> GetFriendWithIdAsync(int id);
         Task<List<FriendModel>> GetFriendsAsync();
         Task AddFriendAsync(FriendModel friend);
+        void NameToUpper();
     }
 
     public class FriendService : IFriendService
@@ -80,5 +81,16 @@ namespace Project06.Services
             await _context.SaveChangesAsync();
         }
 
+
+        public void NameToUpper()
+        {
+            List<FriendModel> friends = _context.Friends.ToList();
+            foreach (FriendModel friend in friends)
+            {
+                friend.Name = friend.Name.ToUpper();
+                _context.Friends.Update(friend);
+            }
+            _context.SaveChanges();
+        }
     }
 }
